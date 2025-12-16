@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Araba Arama</title>
+</head>
+<body>
+
+<h2>Araba Markaları Arama</h2>
+
+<button onclick="arabaAl()">Araba Markalarını Gir</button>
+<br><br>
+
+<label>Arama:</label>
+<input type="text" id="arama" onkeyup="ara()">
+
+<ul id="sonuc"></ul>
+
+<script>
+let arabalar = [];
+
+function arabaAl() {
+    arabalar = [];
+
+    // Kullanıcıdan 10 araba markası alma
+    for (let i = 0; i < 10; i++) {
+        let marka = prompt((i + 1) + ". araba markasını giriniz:");
+        arabalar.push(marka);
+    }
+
+    listele(arabalar);
+}
+
+function ara() {
+    let aramaMetni = document.getElementById("arama").value.toLowerCase();
+    let filtrelenmis = [];
+
+    for (let i = 0; i < arabalar.length; i++) {
+        if (arabalar[i].toLowerCase().includes(aramaMetni)) {
+            filtrelenmis.push(arabalar[i]);
+        }
+    }
+
+    listele(filtrelenmis);
+}
+
+function listele(dizi) {
+    let sonuc = document.getElementById("sonuc");
+    sonuc.innerHTML = "";
+
+    for (let i = 0; i < dizi.length; i++) {
+        let li = document.createElement("li");
+        li.textContent = dizi[i];
+        sonuc.appendChild(li);
+    }
+}
+</script>
+
+</body>
+</html>
